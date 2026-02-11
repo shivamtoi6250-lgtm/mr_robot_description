@@ -1,0 +1,197 @@
+<?xml version="1.0" ?>
+<robot name="mr_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Includes -->
+  <xacro:include filename="$(find mr_robot_description)/urdf/materials.xacro" />
+  <xacro:include filename="$(find mr_robot_description)/urdf/mr_robot.ros2control" />
+  <xacro:include filename="$(find mr_robot_description)/urdf/mr_robot.gazebo" />
+
+  <!-- Base -->
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.013636390450193709 0.0015854973902246115 -0.03178840919584462" rpy="0 0 0"/>
+      <mass value="12.628125022773165"/>
+      <inertia ixx="0.195589" iyy="0.491988" izz="0.667692" ixy="0.000432" iyz="0.000198" ixz="-0.00819"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- IMU -->
+  <link name="_IMU_1">
+    <inertial>
+      <origin xyz="-4.414696966422364e-05 -1.766569519392051e-05 0.0008825653111830794" rpy="0 0 0"/>
+      <mass value="0.006457505582555322"/>
+      <inertia ixx="0.0" iyy="0.0" izz="1e-06" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 -0.0 0.0035" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/_IMU_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0 -0.0 0.0035" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/_IMU_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- GPS -->
+  <link name="GPS__1">
+    <inertial>
+      <origin xyz="0.00011627637796780832 -0.002334634618793745 0.0027235072348321425" rpy="0 0 0"/>
+      <mass value="0.011550869015027797"/>
+      <inertia ixx="0.0" iyy="0.0" izz="1e-06" ixy="-0.0" iyz="0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.087 -0.0 -0.0065" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/GPS__1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.087 -0.0 -0.0065" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/GPS__1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Lidar -->
+  <link name="Lidar_1">
+    <inertial>
+      <origin xyz="-0.010229932512691109 6.0979056789287316e-05 0.026953140790894368" rpy="0 0 0"/>
+      <mass value="1.1909684707751325"/>
+      <inertia ixx="0.000484" iyy="0.000863" izz="0.001091" ixy="-1e-06" iyz="2e-06" ixz="0.000116"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.272194 -0.0015 0.0035" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/Lidar_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.272194 -0.0015 0.0035" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/Lidar_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== -->
+  <!-- Wheels (ADDED)       -->
+  <!-- ===================== -->
+
+  <link name="Wheel_r_1">
+    <inertial>
+      <origin xyz="1.7607591147781841e-15 -0.01799999999998969 -8.17274483436159e-08" rpy="0 0 0"/>
+      <mass value="2.2573668453470317"/>
+      <inertia ixx="0.002748" iyy="0.005028" izz="0.002748" ixy="-0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="-0.0 0.172825 0.0556" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/right_wheel__1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="-0.0 0.172825 0.0556" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/right_wheel__1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="Wheel_l_1">
+    <inertial>
+      <origin xyz="-2.5183111525986615e-15 0.019999999999999296 1.594976928309677e-11" rpy="0 0 0"/>
+      <mass value="2.257366845347031"/>
+      <inertia ixx="0.002744" iyy="0.005023" izz="0.002744" ixy="0.0" iyz="-0.0" ixz="-0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0.0 -0.181075 0.0556" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 -0.181075 0.0556" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find mr_robot_description)/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <origin xyz="0.0 0.181075 -0.0556" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Wheel_l_1"/>
+    <axis xyz="-0.0 1.0 0.0"/>
+  </joint>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <origin xyz="0.0 -0.172825 -0.0556" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Wheel_r_1"/>
+    <axis xyz="0.0 1.0 -0.0"/>
+  </joint>
+
+  <!-- Fixed joints -->
+  <joint name="Rigid 1" type="fixed">
+    <origin xyz="0.0 0.0 -0.0035" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="_IMU_1"/>
+  </joint>
+
+  <joint name="Rigid 2" type="fixed">
+    <origin xyz="0.087 0.0 0.0065" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="GPS__1"/>
+  </joint>
+
+  <joint name="Rigid 3" type="fixed">
+    <origin xyz="0.272194 0.0015 -0.0035" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="Lidar_1"/>
+  </joint>
+
+  
+
+  
+
+  <link name="depth_camera1">
+    <visual>
+      <geometry>
+        <box size="0.03 0.03 0.03"/>
+      </geometry>
+    </visual>
+  </link>
+
+  <joint name="kinect_joint" type="fixed">
+    <parent link="Lidar_1"/>
+    <child link="depth_camera1"/>
+    <origin xyz="-0.03 0 0.062" rpy="0 0 0"/>
+  </joint>
+
+
+
+</robot>
+
