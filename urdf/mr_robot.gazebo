@@ -33,7 +33,7 @@
 </gazebo>
 
 <gazebo>
-  <plugin filename="gz-sim-diff-drive-system.so" name="gz::sim::systems::DiffDrive">
+  <plugin filename="libignition-gazebo6-diff-drive-system.so" name="ignition::gazebo::systems::DiffDrive">
     <left_joint>left_wheel_joint</left_joint>
     <right_joint>right_wheel_joint</right_joint>
     <wheel_separation>0.44</wheel_separation>
@@ -50,8 +50,8 @@
 </gazebo>
 
 <gazebo>
-  <plugin filename="gz-sim-joint-state-publisher-system.so"
-        name="gz::sim::systems::JointStatePublisher">
+  <plugin filename="libignition-gazebo6-joint-state-publisher-system.so"
+        name="ignition::gazebo::systems::JointStatePublisher">
             <topic>joint_states</topic>
             <joint_name>left_wheel_joint</joint_name>
             <joint_name>right_wheel_joint</joint_name>
